@@ -798,7 +798,8 @@ function head(title, desc, base, extraHead = "") {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>${extraHead}
 <meta name="description" content="${esc(desc)}">
-<link rel="icon" href="${LOGO}">
+<link rel="icon" type="image/png" href="${base}assets/favicon.png">
+<link rel="apple-touch-icon" href="${base}assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="${base}assets/site.css">
