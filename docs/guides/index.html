@@ -10,33 +10,53 @@
 <script>try{var t=localStorage.getItem("tma-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body data-base="../../">
-<header class="site-header">
+<header class="bar site-header"><div class="frame">
   <a class="brand" href="../../index.html"><img src="https://tma-live.s3.amazonaws.com/uploads/1795596206680-the_media_ant_logo.jpg" alt=""><span><span class="full">TMA Marketplace MCP</span><span class="short">TMA MCP</span><small>by The Media Ant</small></span></a>
   <nav class="nav">
+    <a href="../../index.html" class="hide-sm">Home</a>
     <a href="../../docs/index.html" class="active">Docs</a>
-    <a class="hide-sm" href="../../docs/start/connect.html">Connect</a>
     <a class="hide-sm" href="../../docs/reference/index.html">Tools</a>
     <a class="hide-sm" href="../../index.html#faq">FAQ</a>
     <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
     <a class="cta-btn" href="../../docs/start/connect.html">Connect</a>
   </nav>
-</header>
-<div class="doc-tabs"><a href="../../docs/index.html">Home</a><a href="../../docs/start/index.html">Start</a><a href="../../docs/guides/index.html" class="active">Guides</a><a href="../../docs/reference/index.html">Reference</a><a href="../../docs/operate/index.html">Operate</a>
-  <button class="search-btn" id="search-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="label-text">Search…</span><kbd>Ctrl K</kbd></button></div>
-<div class="doc-layout">
+</div></header>
+<div class="bar doc-tabs"><div class="frame"><span class="spacer"></span><a href="../../docs/index.html">Home</a><a href="../../docs/start/index.html">Start</a><a href="../../docs/guides/index.html" class="active">Guides</a><a href="../../docs/reference/index.html">Reference</a><a href="../../docs/operate/index.html">Operate</a>
+  <button class="search-btn" id="search-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="label-text">Search…</span><kbd>Ctrl K</kbd></button></div></div>
+<div class="frame doc-layout">
   <aside class="sidebar"><div class="group">Home</div><a href="../../docs/index.html">Overview</a><div class="group">Start</div><a href="../../docs/start/index.html">Start</a><a href="../../docs/start/what-is.html">What is it</a><a href="../../docs/start/connect.html">Connect</a><a href="../../docs/start/sign-in.html">Sign in</a><a href="../../docs/start/account-types.html">Account types</a><div class="group">Guides</div><a href="../../docs/guides/index.html" class="active">Guides</a><a href="../../docs/guides/prompts.html">Example prompts</a><a href="../../docs/guides/rates.html">Exact rates</a><a href="../../docs/guides/plans.html">Media plans</a><a href="../../docs/guides/campaigns.html">Campaigns</a><a href="../../docs/guides/edit.html">Rename &amp; remove</a><div class="group">Reference</div><a href="../../docs/reference/index.html">Reference</a><a href="../../docs/reference/tools.html">Tools</a><a href="../../docs/reference/messages.html">Messages</a><div class="group">Operate</div><a href="../../docs/operate/index.html">Operate</a><a href="../../docs/operate/privacy.html">Privacy &amp; data</a><a href="../../docs/operate/limits.html">Limits &amp; safety</a><a href="../../docs/operate/changelog.html">Changelog</a><a href="../../docs/operate/support.html">Support</a></aside>
   <main class="doc-main">
-    <div class="crumbs"><a href="../../docs/index.html">Docs</a><span class="sep">/</span>Guides</div>
-    <h1>Guides</h1>
-    <p class="lede">Step-by-step flows and example prompts.</p>
-    
-<p>Short, practical guides. Each shows what to ask, what happens behind the scenes, and what changes in your account.</p>
+    <section class="doc-sec">
+      <div class="crumbs"><a href="../../docs/index.html">Docs</a><span class="sep">/</span>Guides</div>
+      <h1>Guides</h1>
+      <p class="lede">Step-by-step flows and example prompts.</p>
+      <p>Short, practical guides. Each shows what to ask, what happens behind the scenes, and what changes in your account.</p>
 <div class="cards"><a href="prompts.html" class="card"><h3>Example prompts</h3><p>Copy-paste prompts to try for each account type.</p><span class="card-go">Open →</span></a><a href="rates.html" class="card"><h3>Exact rates</h3><p>How quotes work, and why your bag is briefly used.</p><span class="card-go">Open →</span></a><a href="plans.html" class="card"><h3>Media plans</h3><p>The Brand/Direct plan flow: reuse or create, and what happens to your bag.</p><span class="card-go">Open →</span></a><a href="campaigns.html" class="card"><h3>Campaigns for agencies & team</h3><p>Pick, add, create, and the hand-off to admin-react.</p><span class="card-go">Open →</span></a><a href="edit.html" class="card"><h3>Rename & remove</h3><p>Editing a campaign, with approval for removals.</p><span class="card-go">Open →</span></a></div>
-    <nav class="pager"><a href="../../docs/start/account-types.html"><small>← Previous</small><strong>Account types</strong></a><a href="../../docs/guides/prompts.html"><small>Next →</small><strong>Example prompts</strong></a></nav>
+    </section>
+    
+    <section class="doc-sec pager-sec">
+      <nav class="pager"><a href="../../docs/start/account-types.html"><small>← Previous</small><strong>Account types</strong></a><a href="../../docs/guides/prompts.html"><small>Next →</small><strong>Example prompts</strong></a></nav>
+    </section>
   </main>
+  <aside class="toc"></aside>
 </div>
 <div class="search-dialog" id="search-dialog" role="dialog" aria-label="Search docs"><div class="search-box"><input id="search-input" placeholder="Search the docs…" autocomplete="off"><div class="search-results" id="search-results"></div></div></div>
-<footer class="site-footer"><span>© 2026 The Media Ant · TMA Marketplace MCP v0.7.0 · Updated 1 Dec 2026</span><span><a href="https://www.themediaant.com" target="_blank" rel="noopener">themediaant.com</a> · <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a></span></footer>
+<footer class="frame site-footer">
+  <div class="foot-cols">
+    <div>
+      <div class="foot-brand"><img src="https://tma-live.s3.amazonaws.com/uploads/1795596206680-the_media_ant_logo.jpg" alt="">TMA Marketplace MCP</div>
+      <p>The Media Ant's connector for Claude, ChatGPT and other MCP apps. Plan, price and book advertising in plain language.</p>
+      <a class="mail" href="mailto:prathamesh.p@themediaant.com">prathamesh.p@themediaant.com</a>
+    </div>
+    <div><h4>Docs</h4>
+      <a href="../../docs/start/index.html">Start</a><a href="../../docs/guides/index.html">Guides</a><a href="../../docs/reference/index.html">Reference</a><a href="../../docs/operate/index.html">Operate</a></div>
+    <div><h4>Connect</h4>
+      <a href="../../docs/start/connect.html#claude">Claude</a><a href="../../docs/start/connect.html#chatgpt">ChatGPT</a><a href="../../docs/start/connect.html#claude-code">Claude Code</a><a href="../../docs/guides/prompts.html">Example prompts</a></div>
+    <div><h4>Resources</h4>
+      <a href="https://www.themediaant.com" target="_blank" rel="noopener">themediaant.com</a><a href="../../docs/operate/support.html">Support</a><a href="../../docs/operate/changelog.html">Changelog</a><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 The Media Ant</span><span>TMA Marketplace MCP v0.7.0 · Updated 1 Dec 2026</span></div>
+</footer>
 <script src="../../assets/search-index.js"></script><script src="../../assets/site.js"></script>
 </body></html>

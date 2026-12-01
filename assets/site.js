@@ -36,6 +36,25 @@
     }
   });
 
+  // ---- "On this page": highlight the section being read ----
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  if (tocLinks.length && "IntersectionObserver" in window) {
+    var byId = {};
+    tocLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var visible = {};
+    var mark = function () {
+      var first = null;
+      tocLinks.forEach(function (a) { var id = a.getAttribute("href").slice(1); if (!first && visible[id]) first = a; });
+      if (!first) return;
+      tocLinks.forEach(function (a) { a.classList.toggle("active", a === first); });
+    };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+      mark();
+    }, { rootMargin: "-110px 0px -55% 0px" });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
   // ---- mobile menu ----
   var menu = document.getElementById("menu-btn");
   if (menu) menu.addEventListener("click", function () { document.body.classList.toggle("menu-open"); });

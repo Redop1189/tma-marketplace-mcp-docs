@@ -24,6 +24,7 @@ const DESCRIPTION =
 const VERSION = "0.7.0";
 const UPDATED = "1 Dec 2026";
 const SITE = "https://www.themediaant.com";
+const SUPPORT_EMAIL = "prathamesh.p@themediaant.com";
 
 // ---- tiny HTML helpers ----
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -66,7 +67,8 @@ const code = (label, text) => {
   return `<div class="code"><div class="code-head"><span>${esc(label)}</span><button class="copy-btn" data-copy-target="#${id}">Copy</button></div><pre id="${id}">${esc(text)}</pre></div>`;
 };
 const steps = (items) => `<ol class="steps">${items.map((s) => `<li>${s}</li>`).join("")}</ol>`;
-const prompts = (items) => `<div class="prompts">${items.map((p) => `<div class="prompt">“${p}”</div>`).join("")}</div>`;
+const prompts = (items) =>
+  `<div class="prompts">${items.map((p) => `<div class="prompt"><span>“${esc(p)}”</span><button class="copy-btn" data-copy="${esc(p)}" aria-label="Copy prompt">Copy</button></div>`).join("")}</div>`;
 const field = (k, v, { mono = false, copy = true, img = "" } = {}) =>
   `<div class="field"><span class="k">${k}</span><span class="v${mono ? " mono" : ""}">${img ? `<img src="${img}" alt="">` : esc(v)}</span>${copy ? `<button class="copy-btn" data-copy="${esc(v)}">Copy</button>` : "<span></span>"}</div>`;
 
@@ -150,6 +152,8 @@ ${cards([
   { icon: I.check, title: "Same maths as the site", text: "Pricing uses the website's own logic and rounding, so a quote here matches your bag." },
   { icon: I.key, title: "Approval for risky changes", text: "Removing items from a campaign needs your explicit yes on an exact preview." },
 ])}
+<h2>Answer quality depends on your AI model</h2>
+<p>TMA Marketplace MCP is the <strong>access layer</strong> to The Media Ant: it supplies accurate marketplace data, exact prices and actions in your account. <strong>Understanding your request, choosing tools, building the plan and explaining it is done by your AI model.</strong> A more capable model gives better results, so use the most capable model your app offers for planning work.</p>
 <h2>Who sees what</h2>
 <ul>
   <li><strong>Your AI app</strong> (Anthropic, OpenAI, …) receives your messages and the tool results, as with any chat, under its own privacy policy.</li>
@@ -297,39 +301,49 @@ page({
   desc: "Things to ask, by account type.",
   keywords: "examples prompts ask try",
   body: () => `
-<h2>Discover and compare (everyone)</h2>
+<p>Click <strong>Copy</strong> next to any prompt and paste it into your AI app. Change the media, quantities or names to fit your work.</p>
+${callout("info", "Which prompts work depends on your account type: the connector only offers the tools that fit your account. Not sure which you are? Ask <em>Who am I signed in as on The Media Ant?</em>")}
+<h2 id="everyone">Everyone</h2>
+<h3>Discover and compare</h3>
 ${prompts([
+  "Who am I signed in as on The Media Ant, and what can I do?",
   "Find OTT platforms I can run video ads on and compare their minimum billing.",
   "What ad options does JioHotstar have, and what does a 10-second mid-roll depend on?",
   "Show radio stations in Delhi and the jingle rates on Red FM.",
   "Get the creative specs for the JioHotstar roadblock, with links to the spec files.",
 ])}
-<h2>Exact prices (everyone)</h2>
+<h3>Exact prices</h3>
 ${prompts([
   "Exact price for Zepto India pamphlets: A3, printing and distribution, 90 gsm, single side. What's the minimum quantity and final billing?",
   "Quote 3 months of Electricity Bill branding at the minimum quantity.",
 ])}
-<h2>Plans (Brand, Direct, Student)</h2>
+<h2 id="brand">Brand, Direct and Student</h2>
 ${prompts([
-  "Make me a downloadable media plan for 1,00,000 Zepto pamphlets, A3, printing & distribution.",
+  "Make me a downloadable media plan for 1,00,000 Zepto pamphlets, A3, printing and distribution.",
+  "Show my campaigns and which ones I can still edit.",
   "Get a fresh plan link for my latest campaign.",
+  "Rename my latest campaign to Diwali Launch – Final.",
+  "Remove the Zepto pamphlets from my latest campaign.",
 ])}
-<h2>Client campaigns (Agency)</h2>
+<h2 id="agency">Agency</h2>
 ${prompts([
   "Show my campaigns that can still take items.",
   "Add Zepto pamphlets, A3, to my Akasa Q1 campaign.",
   "Create a new campaign with Mobile Van LED screens in Bengaluru: budget ₹5 lakh, requirement: product launch awareness.",
+  "Get a fresh PowerPoint plan for my Akasa Q1 campaign.",
+  "Rename my Akasa Q1 campaign to Akasa Q1 – Final.",
+  "Remove the Mobile Van items from my Akasa Q1 campaign.",
 ])}
-<h2>Any campaign (The Media Ant team)</h2>
+<h2 id="team">The Media Ant team</h2>
 ${prompts([
+  "Show the campaigns assigned to me that are still New.",
   "Find all campaigns for the Akasa Air brand, across all AMs.",
   "Add Zepto pamphlets to the newest Akasa Air campaign and give me the admin-react link.",
-])}
-<h2>Edit (everyone)</h2>
-${prompts([
-  "Rename my Akasa campaign to “Akasa Q1 – final”.",
+  "Who is the AM on that campaign?",
+  "Rename that campaign to Akasa Air – Metro Launch.",
   "Remove the Zepto pamphlets from that campaign.",
-])}`,
+])}
+`,
 });
 
 page({
@@ -572,11 +586,10 @@ ${table(["Data", "Where", "How long"], [
 page({
   path: "docs/operate/limits.html", section: "operate", group: "", title: "Limits & safety", crumb: "Limits & safety",
   desc: "What the connector never shows or does, and current limits.",
-  keywords: "limits safety vendor rates on request attachments bag",
+  keywords: "limits safety on request attachments bag",
   body: () => `
 <h2>Never shown</h2>
 <ul>
-  <li>Vendor rates, vendor names or internal data, whoever is signed in.</li>
   <li>Prices for “On Request” or “Unavailable” options (the label is kept).</li>
   <li>Your session token or sign-in code.</li>
 </ul>
@@ -612,16 +625,35 @@ page({
   desc: "How to get help.",
   keywords: "support help contact",
   body: () => `
+<h2>Questions and feedback about the MCP server</h2>
+<p>For questions, bug reports, ideas or feedback about TMA Marketplace MCP, email:</p>
+<div class="fields">${field("Email", SUPPORT_EMAIL)}</div>
+<p><a class="btn primary" href="mailto:${SUPPORT_EMAIL}?subject=TMA%20Marketplace%20MCP%20feedback">Email us ${I.arrow}</a></p>
+<p>It helps to include which AI app you use (Claude, ChatGPT, …), your account type, what you asked, and what you expected.</p>
+<h2>Before you write</h2>
 <ul>
-  <li><strong>Something not working?</strong> Ask <em>“Who am I signed in as on The Media Ant?”</em> first: <code>tma_my_account</code> shows your account type and flags anything that needs a reconnect.</li>
-  <li><strong>Session or account type messages:</strong> disconnect and reconnect the connector in your AI app.</li>
-  <li><strong>Questions about rates, campaigns or plans:</strong> contact your The Media Ant account manager, or reach the team via <a href="${SITE}/contact-us" target="_blank" rel="noopener">themediaant.com/contact-us</a>.</li>
-</ul>`,
+  <li>Ask <em>“Who am I signed in as on The Media Ant?”</em>: <code>tma_my_account</code> shows your account type and flags anything that needs a reconnect.</li>
+  <li>Session or account type messages: disconnect and reconnect the connector in your AI app.</li>
+  <li>Answers that seem off: try a more capable AI model, or ask for an exact quote to check the numbers. See <a href="../../index.html#ai-model">how answer quality works</a>.</li>
+</ul>
+<h2>Rates, campaigns and bookings</h2>
+<p>For questions about rates, campaigns, plans or bookings themselves, contact your The Media Ant account manager or reach the team via <a href="${SITE}/contact-us" target="_blank" rel="noopener">themediaant.com/contact-us</a>.</p>
+`,
 });
 
 // ================= LANDING =================
+const FAQ = [
+  ["What do I need?", "A The Media Ant account and an AI app that supports custom MCP connectors (Claude, ChatGPT, Claude Code and others)."],
+  ["Is it safe to connect my account?", "Yes. You sign in on The Media Ant's page with a one-time code. Your session is stored encrypted and never sent to the AI app. Disconnect any time in your AI app's settings."],
+  ["Does the answer quality depend on the AI model?", "Yes. TMA Marketplace MCP is the access layer: it gives your assistant accurate marketplace data, exact prices and actions in your account. Understanding your request, choosing the right tools, combining results and explaining them is done by the AI model you use. A more capable model gives better plans and explanations, so pick the most capable model your app offers for planning work."],
+  ["Why did an item flash in my bag?", "That was a price check: exact rates are only worked out in the bag, so the item was added, read and removed straight away. Only that item."],
+  ["Will asking for prices create sales enquiries?", "No. Only creating a plan or campaign can, and only when the website would."],
+  ["Can it remove things from my campaigns?", "Only after you approve an exact preview of what will be removed. A campaign always keeps at least one item."],
+  ["Does it read attachments like spec sheets?", "Not yet. It shares them as links you can open and cite."],
+];
+
 const landing = () => `
-<section class="hero grid-bg">
+<section class="band hero grid-bg">
   <h1>Plan media with <em>your AI assistant</em></h1>
   <p>Connect Claude, ChatGPT or any MCP app to The Media Ant's marketplace. Find media, get exact rates and build campaigns, in plain language.</p>
   <div class="actions">
@@ -630,58 +662,67 @@ const landing = () => `
   </div>
   <div class="note">Works in <span class="chip on">Claude</span><span class="chip">ChatGPT</span><span class="chip">Claude Code</span><span class="chip">any MCP app</span></div>
 </section>
-<div class="stats">
-  <div class="stat"><div class="k">Account types</div><div class="v">3</div><div class="d">Brand &amp; Direct · Agency · The Media Ant team</div></div>
-  <div class="stat"><div class="k">Tools</div><div class="v">${TOOLS.length}</div><div class="d">Search, quote, plan, campaigns &amp; edits</div></div>
-  <div class="stat"><div class="k">Setup</div><div class="v">2 min</div><div class="d">One URL, sign in with a 4-digit code</div></div>
-</div>
-<div class="paths">
-  <a class="path" href="docs/start/connect.html"><div class="num">01 · Connect</div><h3>Add the connector</h3><p>Paste one URL into your AI app's custom connector screen.</p><div class="tag">No install</div></a>
-  <a class="path" href="docs/start/sign-in.html"><div class="num">02 · Sign in</div><h3>Use your TMA account</h3><p>Email and a one-time code on The Media Ant's page. The code never goes through the chat.</p><div class="tag">OAuth 2.1</div></a>
-  <a class="path" href="docs/guides/prompts.html"><div class="num">03 · Ask</div><h3>Plan in plain language</h3><p>“Exact price for 1 lakh Zepto pamphlets?” “Add this to my Akasa campaign.”</p><div class="tag">Try a prompt</div></a>
-</div>
-<section class="section">
+<section class="band cols">
+  <div class="col"><div class="k">Account types</div><div class="v">3</div><div class="d">Brand &amp; Direct · Agency · The Media Ant team</div></div>
+  <div class="col"><div class="k">Tools</div><div class="v">${TOOLS.length}</div><div class="d">Search, quote, plan, campaigns &amp; edits</div></div>
+  <div class="col"><div class="k">Setup</div><div class="v">2 min</div><div class="d">One URL, sign in with a 4-digit code</div></div>
+</section>
+<section class="band cols">
+  <a class="col" href="docs/start/connect.html"><div class="num">01 · Connect</div><h3>Add the connector</h3><p>Paste one URL into your AI app's custom connector screen.</p><div class="tag">No install</div></a>
+  <a class="col" href="docs/start/sign-in.html"><div class="num">02 · Sign in</div><h3>Use your TMA account</h3><p>Email and a one-time code on The Media Ant's page. The code never goes through the chat.</p><div class="tag">OAuth 2.1</div></a>
+  <a class="col" href="docs/guides/prompts.html"><div class="num">03 · Ask</div><h3>Plan in plain language</h3><p>“Exact price for 1 lakh Zepto pamphlets?” “Add this to my Akasa campaign.”</p><div class="tag">Try a prompt</div></a>
+</section>
+<section class="band band-pad">
   <div class="label">01 / What it is</div>
-  <h2>The Media Ant, inside your AI app</h2>
-  <p>An MCP connector that lets your assistant work The Media Ant's marketplace for you, as you, with the same rules as the website.</p>
+  <h2 class="big">The Media Ant, inside your AI app</h2>
+  <p class="intro">An MCP connector that lets your assistant work The Media Ant's marketplace for you, as you, with the same rules as the website.</p>
   ${cards([
     { num: true, icon: I.search2, title: "Find the right media", text: "Search across verticals and open any media or ad option: audience, reach, rates, specs and SOPs." },
     { num: true, icon: I.chart, title: "Exact prices", text: "Rates for your exact choices, with minimum quantity, GST and final billing, matching the website." },
     { num: true, icon: I.doc, title: "Plans and campaigns", text: "Downloadable media plans, client campaigns for agencies, and any-campaign work for the team." },
-    { num: true, icon: I.shield, title: "Safe by default", text: "Your session stays encrypted, vendor data is never shown, and risky changes need your approval." },
+    { num: true, icon: I.shield, title: "Safe by default", text: "Your session stays encrypted, answers show only what the website shows, and risky changes need your approval." },
   ])}
 </section>
-<section class="section" style="padding-top:0">
+<section class="band band-pad">
   <div class="label">02 / For every account</div>
-  <h2>One connector, three flows</h2>
-  <p>The connector reads your account type at sign-in and offers the flow you know from themediaant.com.</p>
-  <div class="timeline">
-    ${cards([
-      { num: true, eyebrow: "Brand · Direct · Student", title: "Download a plan", text: "Bag → Download Plan, done for you. Reuses your latest New/Planning campaign or creates one.", href: "docs/start/account-types.html#brand", go: "Learn more" },
-      { num: true, eyebrow: "Agency", title: "Client campaigns", text: "Pick a campaign or create one with a brief. Plans usually as PowerPoint.", href: "docs/start/account-types.html#agency", go: "Learn more" },
-      { num: true, eyebrow: "The Media Ant team", title: "Any campaign", text: "Search all campaigns, add media, hand off to admin-react.", href: "docs/start/account-types.html#internal", go: "Learn more" },
-    ]).replace(/^<div class="cards">|<\/div>$/g, "")}
-  </div>
+  <h2 class="big">One connector, three flows</h2>
+  <p class="intro">The connector reads your account type at sign-in and offers the flow you know from themediaant.com.</p>
+  ${cards([
+    { num: true, eyebrow: "Brand · Direct · Student", title: "Download a plan", text: "Bag → Download Plan, done for you. Reuses your latest New/Planning campaign or creates one.", href: "docs/start/account-types.html#brand", go: "Learn more" },
+    { num: true, eyebrow: "Agency", title: "Client campaigns", text: "Pick a campaign or create one with a brief. Plans usually as PowerPoint.", href: "docs/start/account-types.html#agency", go: "Learn more" },
+    { num: true, eyebrow: "The Media Ant team", title: "Any campaign", text: "Search all campaigns, add media, hand off to admin-react.", href: "docs/start/account-types.html#internal", go: "Learn more" },
+  ])}
 </section>
-<section class="section" style="padding-top:0">
-  <div class="label">03 / Details</div>
-  <h2>Frequently asked questions</h2>
+<section class="band band-pad" id="ai-model">
+  <div class="label">03 / How good are the answers?</div>
+  <h2 class="big">The AI model does the thinking</h2>
+  <p class="intro">TMA Marketplace MCP is the <strong>access layer</strong> to The Media Ant. The quality of what you get back depends on the intelligence of the AI model you use.</p>
+  <div class="split">
+    <div><div class="label" style="margin:0">The connector provides</div><h3>Accurate access</h3><ul>
+      <li>Live marketplace data: media, ad options, specs</li>
+      <li>Exact prices with the website's own maths</li>
+      <li>Actions in your account: plans and campaigns</li>
+      <li>Safety rules and approval for risky changes</li></ul></div>
+    <div><div class="label" style="margin:0">Your AI model provides</div><h3>Understanding &amp; judgement</h3><ul>
+      <li>Understanding what you're asking for</li>
+      <li>Choosing which tools to use, and in what order</li>
+      <li>Comparing options and building the plan</li>
+      <li>Explaining results clearly</li></ul></div>
+  </div>
+  ${callout("info", "For planning work, pick the <strong>most capable model</strong> your AI app offers, be specific about budget, locations and goals, and check key numbers with an exact quote before you create a plan.")}
+</section>
+<section class="band band-pad" id="faq">
+  <div class="label">04 / Details</div>
+  <h2 class="big">Frequently asked questions</h2>
   <div class="faq">
-    ${[
-      ["What do I need?", "A The Media Ant account and an AI app that supports custom MCP connectors (Claude, ChatGPT, Claude Code and others)."],
-      ["Is it safe to connect my account?", "Yes. You sign in on The Media Ant's page with a one-time code. Your session is stored encrypted and never sent to the AI app. Disconnect any time in your AI app's settings."],
-      ["Why did an item flash in my bag?", "That was a price check: exact rates are only worked out in the bag, so the item was added, read and removed straight away. Only that item."],
-      ["Will asking for prices create sales enquiries?", "No. Only creating a plan or campaign can, and only when the website would."],
-      ["Can it remove things from my campaigns?", "Only after you approve an exact preview of what will be removed. A campaign always keeps at least one item."],
-      ["Does it read attachments like spec sheets?", "Not yet. It shares them as links you can open and cite."],
-    ].map(([q, a], i) => `<details><summary><span class="n">${String(i + 1).padStart(2, "0")}</span>${q}<span class="pm">+</span></summary><div class="a">${a}</div></details>`).join("")}
+    ${FAQ.map(([q, a], i) => `<details><summary><span class="n">${String(i + 1).padStart(2, "0")}</span>${q}<span class="pm">+</span></summary><div class="a">${a}</div></details>`).join("")}
   </div>
 </section>
-<section class="cta-band grid-bg">
-  <div class="label" style="font:600 11px var(--font-head);letter-spacing:.12em;text-transform:uppercase;color:var(--primary)">Get started</div>
+<section class="band cta-band grid-bg">
+  <div class="label">Get started</div>
   <h2>Ready to plan with AI?</h2>
   <p>Add the connector to your AI app and ask your first question in about two minutes.</p>
-  <div class="actions" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <div class="actions">
     <a class="btn primary" href="docs/start/connect.html">Connect your AI app ${I.arrow}</a>
     <a class="btn" href="docs/guides/prompts.html">See example prompts</a>
   </div>
@@ -695,11 +736,32 @@ function rel(fromPath, toPath) {
   return "../".repeat(depth) + toPath;
 }
 
-function head(p, title, desc, base) {
+const slug = (s) => s.replace(/<[^>]+>/g, "").toLowerCase().replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Splits a page body into lined sections at each <h2>, gives every h2 an id, and returns the "On this page" list. */
+function sectionize(html) {
+  const toc = [];
+  const parts = html.split(/(?=<h2[\s>])/);
+  const intro = parts[0].trim();
+  const secs = parts.slice(1).map((part) =>
+    part.replace(/^<h2([^>]*)>([\s\S]*?)<\/h2>/, (m, attrs, text) => {
+      let id = (attrs.match(/id="([^"]+)"/) || [])[1];
+      if (!id) {
+        id = slug(text);
+        attrs = `${attrs} id="${id}"`;
+      }
+      toc.push([text.replace(/<[^>]+>/g, ""), id]);
+      return `<h2${attrs}>${text}</h2>`;
+    }),
+  );
+  return { intro, secs, toc };
+}
+
+function head(title, desc, base, extraHead = "") {
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title>
+<title>${esc(title)}</title>${extraHead}
 <meta name="description" content="${esc(desc)}">
 <link rel="icon" href="${LOGO}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -709,19 +771,19 @@ function head(p, title, desc, base) {
 </head>`;
 }
 
-function header(p, base, active) {
-  return `<header class="site-header">
+function header(base, active) {
+  return `<header class="bar site-header"><div class="frame">
   <a class="brand" href="${base}index.html"><img src="${LOGO}" alt=""><span><span class="full">TMA Marketplace MCP</span><span class="short">TMA MCP</span><small>by The Media Ant</small></span></a>
   <nav class="nav">
+    <a href="${base}index.html" class="hide-sm${active === "home" ? " active" : ""}">Home</a>
     <a href="${base}docs/index.html"${active === "docs" ? ' class="active"' : ""}>Docs</a>
-    <a class="hide-sm" href="${base}docs/start/connect.html">Connect</a>
     <a class="hide-sm" href="${base}docs/reference/index.html">Tools</a>
     <a class="hide-sm" href="${base}index.html#faq">FAQ</a>
     ${active === "docs" ? `<button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu">${I.menu}</button>` : ""}
     <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">${I.moon}</button>
     <a class="cta-btn" href="${base}docs/start/connect.html">Connect</a>
   </nav>
-</header>`;
+</div></header>`;
 }
 
 function searchDialog() {
@@ -729,7 +791,22 @@ function searchDialog() {
 }
 
 function footer(base) {
-  return `<footer class="site-footer"><span>© 2026 The Media Ant · TMA Marketplace MCP v${VERSION} · Updated ${UPDATED}</span><span><a href="${SITE}" target="_blank" rel="noopener">themediaant.com</a> · <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a></span></footer>
+  return `<footer class="frame site-footer">
+  <div class="foot-cols">
+    <div>
+      <div class="foot-brand"><img src="${LOGO}" alt="">TMA Marketplace MCP</div>
+      <p>The Media Ant's connector for Claude, ChatGPT and other MCP apps. Plan, price and book advertising in plain language.</p>
+      <a class="mail" href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>
+    </div>
+    <div><h4>Docs</h4>
+      <a href="${base}docs/start/index.html">Start</a><a href="${base}docs/guides/index.html">Guides</a><a href="${base}docs/reference/index.html">Reference</a><a href="${base}docs/operate/index.html">Operate</a></div>
+    <div><h4>Connect</h4>
+      <a href="${base}docs/start/connect.html#claude">Claude</a><a href="${base}docs/start/connect.html#chatgpt">ChatGPT</a><a href="${base}docs/start/connect.html#claude-code">Claude Code</a><a href="${base}docs/guides/prompts.html">Example prompts</a></div>
+    <div><h4>Resources</h4>
+      <a href="${SITE}" target="_blank" rel="noopener">themediaant.com</a><a href="${base}docs/operate/support.html">Support</a><a href="${base}docs/operate/changelog.html">Changelog</a><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 The Media Ant</span><span>TMA Marketplace MCP v${VERSION} · Updated ${UPDATED}</span></div>
+</footer>
 <script src="${base}assets/search-index.js"></script><script src="${base}assets/site.js"></script>`;
 }
 
@@ -756,20 +833,27 @@ function docPage(p) {
     crumbs.push(sectionIndex === p ? esc(sectionLabel) : `<a href="${rel(p.path, sectionIndex.path)}">${esc(sectionLabel)}</a>`);
     if (sectionIndex !== p) crumbs.push(esc(p.crumb));
   } else crumbs.push(esc(p.crumb));
-  return `${head(p, `${p.title} · TMA Marketplace MCP`, p.desc, base)}
+  const { intro, secs, toc } = sectionize(p.body());
+  return `${head(`${p.title} · TMA Marketplace MCP`, p.desc, base)}
 <body data-base="${base}">
-${header(p, base, "docs")}
-<div class="doc-tabs">${SECTIONS.map(([id, label, path]) => `<a href="${rel(p.path, path)}"${id === p.section ? ' class="active"' : ""}>${label}</a>`).join("")}
-  <button class="search-btn" id="search-btn">${I.search}<span class="label-text">Search…</span><kbd>Ctrl K</kbd></button></div>
-<div class="doc-layout">
+${header(base, "docs")}
+<div class="bar doc-tabs"><div class="frame"><span class="spacer"></span>${SECTIONS.map(([id, label, path]) => `<a href="${rel(p.path, path)}"${id === p.section ? ' class="active"' : ""}>${label}</a>`).join("")}
+  <button class="search-btn" id="search-btn">${I.search}<span class="label-text">Search…</span><kbd>Ctrl K</kbd></button></div></div>
+<div class="frame doc-layout">
   <aside class="sidebar">${sidebar}</aside>
   <main class="doc-main">
-    <div class="crumbs">${crumbs.join('<span class="sep">/</span>')}</div>
-    <h1>${esc(p.title)}</h1>
-    <p class="lede">${esc(p.desc)}</p>
-    ${p.body()}
-    <nav class="pager">${prev ? `<a href="${rel(p.path, prev.path)}"><small>← Previous</small><strong>${esc(prev.title)}</strong></a>` : "<span></span>"}${next ? `<a href="${rel(p.path, next.path)}"><small>Next →</small><strong>${esc(next.title)}</strong></a>` : ""}</nav>
+    <section class="doc-sec">
+      <div class="crumbs">${crumbs.join('<span class="sep">/</span>')}</div>
+      <h1>${esc(p.title)}</h1>
+      <p class="lede">${esc(p.desc)}</p>
+      ${intro}
+    </section>
+    ${secs.map((s) => `<section class="doc-sec">${s}</section>`).join("\n    ")}
+    <section class="doc-sec pager-sec">
+      <nav class="pager">${prev ? `<a href="${rel(p.path, prev.path)}"><small>← Previous</small><strong>${esc(prev.title)}</strong></a>` : "<span></span>"}${next ? `<a href="${rel(p.path, next.path)}"><small>Next →</small><strong>${esc(next.title)}</strong></a>` : ""}</nav>
+    </section>
   </main>
+  <aside class="toc">${toc.length ? `<div class="group">On this page</div>${toc.map(([t, id]) => `<a href="#${id}">${esc(t)}</a>`).join("")}` : ""}</aside>
 </div>
 ${searchDialog()}
 ${footer(base)}
@@ -777,12 +861,11 @@ ${footer(base)}
 `;
 }
 
-function landingPage() {
-  const base = "";
-  return `${head({}, "TMA Marketplace MCP · Plan media with your AI assistant", "Connect Claude, ChatGPT or any MCP app to The Media Ant's advertising marketplace.", base)}
-<body data-base="">
-${header({}, base, "home")}
-<main>${landing().replace('<section class="section" style="padding-top:0">\n  <div class="label">03 / Details</div>', '<section class="section" id="faq" style="padding-top:0">\n  <div class="label">03 / Details</div>')}</main>
+function landingPage(base = "", extraHead = "") {
+  return `${head("TMA Marketplace MCP · Plan media with your AI assistant", "Connect Claude, ChatGPT or any MCP app to The Media Ant's advertising marketplace.", base, extraHead)}
+<body data-base="${base}">
+${header(base, "home")}
+<main class="frame">${landing()}</main>
 ${searchDialog()}
 ${footer(base)}
 </body></html>

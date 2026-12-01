@@ -11,20 +11,20 @@
 <script>try{var t=localStorage.getItem("tma-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body data-base="/tma-marketplace-mcp-docs/">
-<header class="site-header">
+<header class="bar site-header"><div class="frame">
   <a class="brand" href="index.html"><img src="https://tma-live.s3.amazonaws.com/uploads/1795596206680-the_media_ant_logo.jpg" alt=""><span><span class="full">TMA Marketplace MCP</span><span class="short">TMA MCP</span><small>by The Media Ant</small></span></a>
   <nav class="nav">
+    <a href="index.html" class="hide-sm active">Home</a>
     <a href="docs/index.html">Docs</a>
-    <a class="hide-sm" href="docs/start/connect.html">Connect</a>
     <a class="hide-sm" href="docs/reference/index.html">Tools</a>
     <a class="hide-sm" href="index.html#faq">FAQ</a>
     
     <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
     <a class="cta-btn" href="docs/start/connect.html">Connect</a>
   </nav>
-</header>
-<main>
-<section class="hero grid-bg">
+</div></header>
+<main class="frame">
+<section class="band hero grid-bg">
   <h1>Plan media with <em>your AI assistant</em></h1>
   <p>Connect Claude, ChatGPT or any MCP app to The Media Ant's marketplace. Find media, get exact rates and build campaigns, in plain language.</p>
   <div class="actions">
@@ -33,47 +33,78 @@
   </div>
   <div class="note">Works in <span class="chip on">Claude</span><span class="chip">ChatGPT</span><span class="chip">Claude Code</span><span class="chip">any MCP app</span></div>
 </section>
-<div class="stats">
-  <div class="stat"><div class="k">Account types</div><div class="v">3</div><div class="d">Brand &amp; Direct · Agency · The Media Ant team</div></div>
-  <div class="stat"><div class="k">Tools</div><div class="v">12</div><div class="d">Search, quote, plan, campaigns &amp; edits</div></div>
-  <div class="stat"><div class="k">Setup</div><div class="v">2 min</div><div class="d">One URL, sign in with a 4-digit code</div></div>
-</div>
-<div class="paths">
-  <a class="path" href="docs/start/connect.html"><div class="num">01 · Connect</div><h3>Add the connector</h3><p>Paste one URL into your AI app's custom connector screen.</p><div class="tag">No install</div></a>
-  <a class="path" href="docs/start/sign-in.html"><div class="num">02 · Sign in</div><h3>Use your TMA account</h3><p>Email and a one-time code on The Media Ant's page. The code never goes through the chat.</p><div class="tag">OAuth 2.1</div></a>
-  <a class="path" href="docs/guides/prompts.html"><div class="num">03 · Ask</div><h3>Plan in plain language</h3><p>“Exact price for 1 lakh Zepto pamphlets?” “Add this to my Akasa campaign.”</p><div class="tag">Try a prompt</div></a>
-</div>
-<section class="section">
+<section class="band cols">
+  <div class="col"><div class="k">Account types</div><div class="v">3</div><div class="d">Brand &amp; Direct · Agency · The Media Ant team</div></div>
+  <div class="col"><div class="k">Tools</div><div class="v">12</div><div class="d">Search, quote, plan, campaigns &amp; edits</div></div>
+  <div class="col"><div class="k">Setup</div><div class="v">2 min</div><div class="d">One URL, sign in with a 4-digit code</div></div>
+</section>
+<section class="band cols">
+  <a class="col" href="docs/start/connect.html"><div class="num">01 · Connect</div><h3>Add the connector</h3><p>Paste one URL into your AI app's custom connector screen.</p><div class="tag">No install</div></a>
+  <a class="col" href="docs/start/sign-in.html"><div class="num">02 · Sign in</div><h3>Use your TMA account</h3><p>Email and a one-time code on The Media Ant's page. The code never goes through the chat.</p><div class="tag">OAuth 2.1</div></a>
+  <a class="col" href="docs/guides/prompts.html"><div class="num">03 · Ask</div><h3>Plan in plain language</h3><p>“Exact price for 1 lakh Zepto pamphlets?” “Add this to my Akasa campaign.”</p><div class="tag">Try a prompt</div></a>
+</section>
+<section class="band band-pad">
   <div class="label">01 / What it is</div>
-  <h2>The Media Ant, inside your AI app</h2>
-  <p>An MCP connector that lets your assistant work The Media Ant's marketplace for you, as you, with the same rules as the website.</p>
-  <div class="cards"><div class="card"><span class="num">01</span><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><h3>Find the right media</h3><p>Search across verticals and open any media or ad option: audience, reach, rates, specs and SOPs.</p></div><div class="card"><span class="num">02</span><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Exact prices</h3><p>Rates for your exact choices, with minimum quantity, GST and final billing, matching the website.</p></div><div class="card"><span class="num">03</span><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><h3>Plans and campaigns</h3><p>Downloadable media plans, client campaigns for agencies, and any-campaign work for the team.</p></div><div class="card"><span class="num">04</span><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Safe by default</h3><p>Your session stays encrypted, vendor data is never shown, and risky changes need your approval.</p></div></div>
+  <h2 class="big">The Media Ant, inside your AI app</h2>
+  <p class="intro">An MCP connector that lets your assistant work The Media Ant's marketplace for you, as you, with the same rules as the website.</p>
+  <div class="cards"><div class="card"><span class="num">01</span><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><h3>Find the right media</h3><p>Search across verticals and open any media or ad option: audience, reach, rates, specs and SOPs.</p></div><div class="card"><span class="num">02</span><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Exact prices</h3><p>Rates for your exact choices, with minimum quantity, GST and final billing, matching the website.</p></div><div class="card"><span class="num">03</span><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><h3>Plans and campaigns</h3><p>Downloadable media plans, client campaigns for agencies, and any-campaign work for the team.</p></div><div class="card"><span class="num">04</span><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Safe by default</h3><p>Your session stays encrypted, answers show only what the website shows, and risky changes need your approval.</p></div></div>
 </section>
-<section class="section" style="padding-top:0">
+<section class="band band-pad">
   <div class="label">02 / For every account</div>
-  <h2>One connector, three flows</h2>
-  <p>The connector reads your account type at sign-in and offers the flow you know from themediaant.com.</p>
-  <div class="timeline">
-    <a href="docs/start/account-types.html#brand" class="card"><span class="num">01</span><span class="eyebrow">Brand · Direct · Student</span><h3>Download a plan</h3><p>Bag → Download Plan, done for you. Reuses your latest New/Planning campaign or creates one.</p><span class="card-go">Learn more →</span></a><a href="docs/start/account-types.html#agency" class="card"><span class="num">02</span><span class="eyebrow">Agency</span><h3>Client campaigns</h3><p>Pick a campaign or create one with a brief. Plans usually as PowerPoint.</p><span class="card-go">Learn more →</span></a><a href="docs/start/account-types.html#internal" class="card"><span class="num">03</span><span class="eyebrow">The Media Ant team</span><h3>Any campaign</h3><p>Search all campaigns, add media, hand off to admin-react.</p><span class="card-go">Learn more →</span></a>
-  </div>
+  <h2 class="big">One connector, three flows</h2>
+  <p class="intro">The connector reads your account type at sign-in and offers the flow you know from themediaant.com.</p>
+  <div class="cards"><a href="docs/start/account-types.html#brand" class="card"><span class="num">01</span><span class="eyebrow">Brand · Direct · Student</span><h3>Download a plan</h3><p>Bag → Download Plan, done for you. Reuses your latest New/Planning campaign or creates one.</p><span class="card-go">Learn more →</span></a><a href="docs/start/account-types.html#agency" class="card"><span class="num">02</span><span class="eyebrow">Agency</span><h3>Client campaigns</h3><p>Pick a campaign or create one with a brief. Plans usually as PowerPoint.</p><span class="card-go">Learn more →</span></a><a href="docs/start/account-types.html#internal" class="card"><span class="num">03</span><span class="eyebrow">The Media Ant team</span><h3>Any campaign</h3><p>Search all campaigns, add media, hand off to admin-react.</p><span class="card-go">Learn more →</span></a></div>
 </section>
-<section class="section" id="faq" style="padding-top:0">
-  <div class="label">03 / Details</div>
-  <h2>Frequently asked questions</h2>
+<section class="band band-pad" id="ai-model">
+  <div class="label">03 / How good are the answers?</div>
+  <h2 class="big">The AI model does the thinking</h2>
+  <p class="intro">TMA Marketplace MCP is the <strong>access layer</strong> to The Media Ant. The quality of what you get back depends on the intelligence of the AI model you use.</p>
+  <div class="split">
+    <div><div class="label" style="margin:0">The connector provides</div><h3>Accurate access</h3><ul>
+      <li>Live marketplace data: media, ad options, specs</li>
+      <li>Exact prices with the website's own maths</li>
+      <li>Actions in your account: plans and campaigns</li>
+      <li>Safety rules and approval for risky changes</li></ul></div>
+    <div><div class="label" style="margin:0">Your AI model provides</div><h3>Understanding &amp; judgement</h3><ul>
+      <li>Understanding what you're asking for</li>
+      <li>Choosing which tools to use, and in what order</li>
+      <li>Comparing options and building the plan</li>
+      <li>Explaining results clearly</li></ul></div>
+  </div>
+  <div class="callout info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><p>For planning work, pick the <strong>most capable model</strong> your AI app offers, be specific about budget, locations and goals, and check key numbers with an exact quote before you create a plan.</p></div>
+</section>
+<section class="band band-pad" id="faq">
+  <div class="label">04 / Details</div>
+  <h2 class="big">Frequently asked questions</h2>
   <div class="faq">
-    <details><summary><span class="n">01</span>What do I need?<span class="pm">+</span></summary><div class="a">A The Media Ant account and an AI app that supports custom MCP connectors (Claude, ChatGPT, Claude Code and others).</div></details><details><summary><span class="n">02</span>Is it safe to connect my account?<span class="pm">+</span></summary><div class="a">Yes. You sign in on The Media Ant's page with a one-time code. Your session is stored encrypted and never sent to the AI app. Disconnect any time in your AI app's settings.</div></details><details><summary><span class="n">03</span>Why did an item flash in my bag?<span class="pm">+</span></summary><div class="a">That was a price check: exact rates are only worked out in the bag, so the item was added, read and removed straight away. Only that item.</div></details><details><summary><span class="n">04</span>Will asking for prices create sales enquiries?<span class="pm">+</span></summary><div class="a">No. Only creating a plan or campaign can, and only when the website would.</div></details><details><summary><span class="n">05</span>Can it remove things from my campaigns?<span class="pm">+</span></summary><div class="a">Only after you approve an exact preview of what will be removed. A campaign always keeps at least one item.</div></details><details><summary><span class="n">06</span>Does it read attachments like spec sheets?<span class="pm">+</span></summary><div class="a">Not yet. It shares them as links you can open and cite.</div></details>
+    <details><summary><span class="n">01</span>What do I need?<span class="pm">+</span></summary><div class="a">A The Media Ant account and an AI app that supports custom MCP connectors (Claude, ChatGPT, Claude Code and others).</div></details><details><summary><span class="n">02</span>Is it safe to connect my account?<span class="pm">+</span></summary><div class="a">Yes. You sign in on The Media Ant's page with a one-time code. Your session is stored encrypted and never sent to the AI app. Disconnect any time in your AI app's settings.</div></details><details><summary><span class="n">03</span>Does the answer quality depend on the AI model?<span class="pm">+</span></summary><div class="a">Yes. TMA Marketplace MCP is the access layer: it gives your assistant accurate marketplace data, exact prices and actions in your account. Understanding your request, choosing the right tools, combining results and explaining them is done by the AI model you use. A more capable model gives better plans and explanations, so pick the most capable model your app offers for planning work.</div></details><details><summary><span class="n">04</span>Why did an item flash in my bag?<span class="pm">+</span></summary><div class="a">That was a price check: exact rates are only worked out in the bag, so the item was added, read and removed straight away. Only that item.</div></details><details><summary><span class="n">05</span>Will asking for prices create sales enquiries?<span class="pm">+</span></summary><div class="a">No. Only creating a plan or campaign can, and only when the website would.</div></details><details><summary><span class="n">06</span>Can it remove things from my campaigns?<span class="pm">+</span></summary><div class="a">Only after you approve an exact preview of what will be removed. A campaign always keeps at least one item.</div></details><details><summary><span class="n">07</span>Does it read attachments like spec sheets?<span class="pm">+</span></summary><div class="a">Not yet. It shares them as links you can open and cite.</div></details>
   </div>
 </section>
-<section class="cta-band grid-bg">
-  <div class="label" style="font:600 11px var(--font-head);letter-spacing:.12em;text-transform:uppercase;color:var(--primary)">Get started</div>
+<section class="band cta-band grid-bg">
+  <div class="label">Get started</div>
   <h2>Ready to plan with AI?</h2>
   <p>Add the connector to your AI app and ask your first question in about two minutes.</p>
-  <div class="actions" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <div class="actions">
     <a class="btn primary" href="docs/start/connect.html">Connect your AI app <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="btn" href="docs/guides/prompts.html">See example prompts</a>
   </div>
 </section></main>
 <div class="search-dialog" id="search-dialog" role="dialog" aria-label="Search docs"><div class="search-box"><input id="search-input" placeholder="Search the docs…" autocomplete="off"><div class="search-results" id="search-results"></div></div></div>
-<footer class="site-footer"><span>© 2026 The Media Ant · TMA Marketplace MCP v0.7.0 · Updated 1 Dec 2026</span><span><a href="https://www.themediaant.com" target="_blank" rel="noopener">themediaant.com</a> · <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a></span></footer>
+<footer class="frame site-footer">
+  <div class="foot-cols">
+    <div>
+      <div class="foot-brand"><img src="https://tma-live.s3.amazonaws.com/uploads/1795596206680-the_media_ant_logo.jpg" alt="">TMA Marketplace MCP</div>
+      <p>The Media Ant's connector for Claude, ChatGPT and other MCP apps. Plan, price and book advertising in plain language.</p>
+      <a class="mail" href="mailto:prathamesh.p@themediaant.com">prathamesh.p@themediaant.com</a>
+    </div>
+    <div><h4>Docs</h4>
+      <a href="docs/start/index.html">Start</a><a href="docs/guides/index.html">Guides</a><a href="docs/reference/index.html">Reference</a><a href="docs/operate/index.html">Operate</a></div>
+    <div><h4>Connect</h4>
+      <a href="docs/start/connect.html#claude">Claude</a><a href="docs/start/connect.html#chatgpt">ChatGPT</a><a href="docs/start/connect.html#claude-code">Claude Code</a><a href="docs/guides/prompts.html">Example prompts</a></div>
+    <div><h4>Resources</h4>
+      <a href="https://www.themediaant.com" target="_blank" rel="noopener">themediaant.com</a><a href="docs/operate/support.html">Support</a><a href="docs/operate/changelog.html">Changelog</a><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 The Media Ant</span><span>TMA Marketplace MCP v0.7.0 · Updated 1 Dec 2026</span></div>
+</footer>
 <script src="assets/search-index.js"></script><script src="assets/site.js"></script>
 </body></html>
