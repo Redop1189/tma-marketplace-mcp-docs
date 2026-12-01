@@ -35,6 +35,10 @@
       <p>When you sign in, the connector reads your The Media Ant account type and offers the tools that fit, mirroring the website. Your AI app simply won't see tools your account can't use.</p>
 <div class="table-wrap"><table><thead><tr><th>Account type</th><th>How it's recognised</th><th>Plans & campaigns</th></tr></thead><tbody><tr><td><strong>Brand</strong> (also called <strong>Direct</strong>), <strong>Student</strong></td><td>Your profile's type</td><td>Bag → Download Plan: reuses your latest New/Planning campaign, or creates one</td></tr><tr><td><strong>Agency</strong></td><td>Your profile's type</td><td>Pick one of your campaigns, or create a new one with a brief</td></tr><tr><td><strong>The Media Ant team</strong></td><td>A @themediaant.com email with a team role</td><td>Add to any customer's campaign, then continue in admin-react</td></tr></tbody></table></div>
     </section>
+    <section class="doc-sec"><h2 id="tools">Tools by account type</h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Brand / Direct / Student</th><th>Agency</th><th>The Media Ant team</th></tr></thead><tbody><tr><td><code>tma_search_media</code>, <code>tma_get_media</code>, <code>tma_get_media_option</code></td><td>✅</td><td>✅</td><td>✅</td></tr><tr><td><code>tma_get_rate_quote</code>: exact rates, or several customizations compared</td><td>✅</td><td>✅</td><td>✅ (their own bag)</td></tr><tr><td><code>tma_download_plan</code>: automatic reuse/create, as on the website</td><td>✅</td><td>—</td><td>—</td></tr><tr><td><code>tma_get_campaign_plan</code>: fresh plan link for an existing campaign</td><td>✅ usually PDF</td><td>✅ usually PowerPoint</td><td>✅ usually PowerPoint</td></tr><tr><td><code>tma_my_account</code>: who I'm signed in as, my account type, what I can do</td><td>✅</td><td>✅</td><td>✅</td></tr><tr><td><code>tma_list_campaigns</code></td><td>✅ their own, marked “can remove items” / not</td><td>✅ their own, marked “can add” / “can't add”</td><td>✅ anyone's, with filters</td></tr><tr><td><code>tma_add_to_campaign</code></td><td>—</td><td>✅</td><td>✅ (staged in the media space)</td></tr><tr><td><code>tma_create_campaign</code></td><td>—</td><td>✅</td><td>❌ (not allowed, as on the website)</td></tr><tr><td><code>tma_rename_campaign</code></td><td>✅ their own</td><td>✅ their own</td><td>✅ any campaign</td></tr><tr><td><code>tma_remove_from_campaign</code> (with approval)</td><td>✅ their own, while New or Planning</td><td>✅ their own, while New or Planning</td><td>✅ any campaign, any status</td></tr></tbody></table></div>
+<p>The Media Ant decides the plan file type per campaign; “usually” reflects what each account type normally gets. See the <a href="../reference/tools.html">Tools reference</a> for every tool's inputs and outputs.</p>
+</section>
     <section class="doc-sec"><h2 id="brand">Brand, Direct and Student</h2>
 <p>The website's bag and plan flow, done for you.</p>
 <ul>
@@ -67,7 +71,7 @@
       <nav class="pager"><a href="../../docs/start/sign-in.html"><small>← Previous</small><strong>Sign in</strong></a><a href="../../docs/guides/index.html"><small>Next →</small><strong>Guides</strong></a></nav>
     </section>
   </main>
-  <aside class="toc"><div class="group">On this page</div><a href="#brand">Brand, Direct and Student</a><a href="#agency">Agency</a><a href="#internal">The Media Ant team</a><a href="#everyone">Everyone</a></aside>
+  <aside class="toc"><div class="group">On this page</div><a href="#tools">Tools by account type</a><a href="#brand">Brand, Direct and Student</a><a href="#agency">Agency</a><a href="#internal">The Media Ant team</a><a href="#everyone">Everyone</a></aside>
 </div>
 <div class="search-dialog" id="search-dialog" role="dialog" aria-label="Search docs"><div class="search-box"><input id="search-input" placeholder="Search the docs…" autocomplete="off"><div class="search-results" id="search-results"></div></div></div>
 <footer class="frame site-footer">

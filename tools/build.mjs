@@ -253,6 +253,20 @@ ${table(["Account type", "How it's recognised", "Plans & campaigns"], [
   ["<strong>Agency</strong>", "Your profile's type", "Pick one of your campaigns, or create a new one with a brief"],
   ["<strong>The Media Ant team</strong>", "A @themediaant.com email with a team role", "Add to any customer's campaign, then continue in admin-react"],
 ])}
+<h2 id="tools">Tools by account type</h2>
+${table(["Tool", "Brand / Direct / Student", "Agency", "The Media Ant team"], [
+  ["<code>tma_search_media</code>, <code>tma_get_media</code>, <code>tma_get_media_option</code>", "✅", "✅", "✅"],
+  ["<code>tma_get_rate_quote</code>: exact rates, or several customizations compared", "✅", "✅", "✅ (their own bag)"],
+  ["<code>tma_download_plan</code>: automatic reuse/create, as on the website", "✅", "—", "—"],
+  ["<code>tma_get_campaign_plan</code>: fresh plan link for an existing campaign", "✅ usually PDF", "✅ usually PowerPoint", "✅ usually PowerPoint"],
+  ["<code>tma_my_account</code>: who I'm signed in as, my account type, what I can do", "✅", "✅", "✅"],
+  ["<code>tma_list_campaigns</code>", "✅ their own, marked “can remove items” / not", "✅ their own, marked “can add” / “can't add”", "✅ anyone's, with filters"],
+  ["<code>tma_add_to_campaign</code>", "—", "✅", "✅ (staged in the media space)"],
+  ["<code>tma_create_campaign</code>", "—", "✅", "❌ (not allowed, as on the website)"],
+  ["<code>tma_rename_campaign</code>", "✅ their own", "✅ their own", "✅ any campaign"],
+  ["<code>tma_remove_from_campaign</code> (with approval)", "✅ their own, while New or Planning", "✅ their own, while New or Planning", "✅ any campaign, any status"],
+])}
+<p>The Media Ant decides the plan file type per campaign; “usually” reflects what each account type normally gets. See the <a href="../reference/tools.html">Tools reference</a> for every tool's inputs and outputs.</p>
 <h2 id="brand">Brand, Direct and Student</h2>
 <p>The website's bag and plan flow, done for you.</p>
 <ul>
