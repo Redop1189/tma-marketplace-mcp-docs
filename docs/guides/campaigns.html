@@ -36,9 +36,10 @@
     <section class="doc-sec"><h2 id="agency">Agency</h2>
 <ol class="steps"><li><strong>Find the campaign:</strong> <em>“Show my campaigns that can still take items.”</em> (<code>tma_list_campaigns</code>)</li><li><strong>Add to it:</strong> <em>“Add Zepto pamphlets to my Akasa Q1 campaign.”</em> (<code>tma_add_to_campaign</code>) Every item is priced first; your bag is restored afterwards.</li><li><strong>Or create one:</strong> the assistant asks for <strong>budget</strong>, <strong>1–5 locations</strong> and your <strong>requirement</strong>, then calls <code>tma_create_campaign</code>.</li><li>You get the dashboard link and a fresh plan link (usually PowerPoint).</li></ol>
 <div class="callout warn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 16.5h-19z"/><path d="M12 10v4M12 17h.01"/></svg><p>Campaigns that are Ended, Completed, Expired, Cancelled or already paid for a plan can't take new items, as on the website. Ambiguous locations (e.g. “Springfield”) are listed so you can pick the right one.</p></div>
+<p>Adds and new campaigns take <strong>up to 10 ad options per request</strong> (bigger requests are refused before anything changes, with the batch size to use). Options marked “Unavailable” on the website can't be added.</p>
 </section>
     <section class="doc-sec"><h2 id="team">The Media Ant team</h2>
-<ol class="steps"><li><strong>Search:</strong> by name, status, brand or AM email. Default is your own campaigns; ask for all AMs to widen it.</li><li><strong>Add:</strong> media options are staged in the campaign's <strong>media space</strong>, for review in admin-react.</li><li><strong>Hand-off:</strong> the answer includes the admin-react link and a structured summary (campaign, customer, AM, items, totals) that another tool or a colleague can act on.</li></ol>
+<ol class="steps"><li><strong>Search:</strong> by name, status, brand or AM email. Default is your own campaigns; ask for all AMs to widen it.</li><li><strong>Add:</strong> media options are staged in the campaign's <strong>media space</strong>, for review in admin-react. Options marked “Unavailable” are refused before anything changes.</li><li><strong>Hand-off:</strong> the answer includes the admin-react link and a structured summary (campaign, customer, AM, items, totals) that another tool or a colleague can act on.</li></ol>
 <div class="table-wrap"><table><thead><tr><th>If the campaign is…</th><th>The answer says</th></tr></thead><tbody><tr><td>Assigned to you</td><td>Nothing extra.</td></tr><tr><td>Assigned to another AM</td><td>“This campaign is not assigned to you. It's assigned to {AM name} ({email}).”</td></tr><tr><td>Not assigned</td><td>“This campaign is not assigned to any AM yet.”</td></tr></tbody></table></div>
 <p>A plan link is only generated when you ask for it, because generating one marks the plan as viewed on the customer's campaign.</p></section>
     <section class="doc-sec pager-sec">
@@ -62,7 +63,7 @@
     <div><h4>Resources</h4>
       <a href="https://www.themediaant.com" target="_blank" rel="noopener">themediaant.com</a><a href="../../docs/operate/support.html">Support</a><a href="../../docs/operate/changelog.html">Changelog</a><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a></div>
   </div>
-  <div class="foot-bottom"><span>© 2026 The Media Ant</span><span>TMA Marketplace MCP v0.7.0 · Updated 1 Dec 2026</span></div>
+  <div class="foot-bottom"><span>© 2026 The Media Ant</span><span>TMA Marketplace MCP v0.7.1 · Updated 1 Dec 2026</span></div>
 </footer>
 <script src="../../assets/search-index.js"></script><script src="../../assets/site.js"></script>
 </body></html>

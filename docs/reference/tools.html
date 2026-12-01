@@ -61,9 +61,9 @@
 <div class="tool" id="tma_get_rate_quote">
   <div class="tool-head"><h3>tma_get_rate_quote</h3><span class="badge who">Everyone</span><span class="badge write">Changes data</span></div>
   <div class="tool-body">
-    <p><strong>Exact rate quote.</strong> The exact price for a specific combination. May briefly add and remove one item in your bag.</p>
-    <div class="table-wrap"><table><thead><tr><th>Input</th><th>Meaning</th></tr></thead><tbody><tr><td><code>url / vertical + url_slug</code></td><td>The media</td></tr><tr><td><code>option</code></td><td>The ad option</td></tr><tr><td><code>selections</code></td><td>Choice → value, e.g. {Size: A3}</td></tr><tr><td><code>quantity / quantities</code></td><td>Optional; defaults to the minimum</td></tr></tbody></table></div>
-    <p><strong>Returns:</strong> Choices used, rack and offer rate, minimum quantity, subtotal, GST, final billing; or the valid choices if a combination isn't offered.</p>
+    <p><strong>Exact rate quote.</strong> The exact price for a specific combination, or a comparison of several customizations. May briefly add and remove one item in your bag.</p>
+    <div class="table-wrap"><table><thead><tr><th>Input</th><th>Meaning</th></tr></thead><tbody><tr><td><code>url / vertical + url_slug</code></td><td>The media</td></tr><tr><td><code>option</code></td><td>The ad option</td></tr><tr><td><code>selections</code></td><td>Choice → value, e.g. {Size: A3}; shared by all variants</td></tr><tr><td><code>quantity / quantities</code></td><td>Optional; defaults to the minimum</td></tr><tr><td><code>variants</code></td><td>Optional: up to 12 customizations to compare, e.g. [{selections: {Size: A5}}, {selections: {Size: A4}}], each with its own quantity if needed</td></tr><tr><td><code>compare_choice</code></td><td>Optional: price every value of one choice, e.g. Size</td></tr></tbody></table></div>
+    <p><strong>Returns:</strong> Choices used, rack and offer rate, minimum quantity, subtotal, GST, final billing; or the valid choices if a combination isn't offered. With variants / compare_choice: one comparison table from a single price lookup. Options marked Unavailable are refused.</p>
   </div>
 </div></section>
     <section class="doc-sec"><h2 id="plan">Plans</h2>
@@ -71,7 +71,7 @@
   <div class="tool-head"><h3>tma_download_plan</h3><span class="badge who">Brand · Direct · Student</span><span class="badge write">Changes data</span></div>
   <div class="tool-body">
     <p><strong>Download a media plan.</strong> The website's Download Plan flow: reuses your latest New/Planning campaign or creates one.</p>
-    <div class="table-wrap"><table><thead><tr><th>Input</th><th>Meaning</th></tr></thead><tbody><tr><td><code>items</code></td><td>Up to 20 ad options with choices and quantities</td></tr><tr><td><code>plan_name</code></td><td>Optional name for a reused campaign</td></tr></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Input</th><th>Meaning</th></tr></thead><tbody><tr><td><code>items</code></td><td>Up to 10 ad options per call, with choices and quantities (one customization each)</td></tr><tr><td><code>plan_name</code></td><td>Optional name for a reused campaign</td></tr></tbody></table></div>
     <p><strong>Returns:</strong> Plan link, dashboard link, line items, totals, and notes on what changed.</p>
   </div>
 </div>
@@ -96,7 +96,7 @@
   <div class="tool-head"><h3>tma_add_to_campaign</h3><span class="badge who">Agency · Team</span><span class="badge write">Changes data</span></div>
   <div class="tool-body">
     <p><strong>Add to a campaign.</strong> Adds ad options to an existing campaign. Team adds are staged in the media space.</p>
-    <div class="table-wrap"><table><thead><tr><th>Input</th><th>Meaning</th></tr></thead><tbody><tr><td><code>campaign_id</code></td><td>From tma_list_campaigns</td></tr><tr><td><code>items</code></td><td>Ad options with choices and quantities</td></tr><tr><td><code>include_plan_link</code></td><td>Team only: also generate a plan link</td></tr></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Input</th><th>Meaning</th></tr></thead><tbody><tr><td><code>campaign_id</code></td><td>From tma_list_campaigns</td></tr><tr><td><code>items</code></td><td>Up to 10 ad options per call, with choices and quantities</td></tr><tr><td><code>include_plan_link</code></td><td>Team only: also generate a plan link</td></tr></tbody></table></div>
     <p><strong>Returns:</strong> Agency: dashboard and plan links. Team: admin-react link, hand-off summary, “assigned to” line.</p>
   </div>
 </div>
@@ -104,7 +104,7 @@
   <div class="tool-head"><h3>tma_create_campaign</h3><span class="badge who">Agency</span><span class="badge write">Changes data</span></div>
   <div class="tool-body">
     <p><strong>Create a campaign.</strong> Creates a new campaign with ad options and a brief.</p>
-    <div class="table-wrap"><table><thead><tr><th>Input</th><th>Meaning</th></tr></thead><tbody><tr><td><code>items</code></td><td>Ad options</td></tr><tr><td><code>budget</code></td><td>Total budget in INR</td></tr><tr><td><code>locations</code></td><td>1–5 places</td></tr><tr><td><code>requirement</code></td><td>What the campaign is for</td></tr><tr><td><code>associated_email</code></td><td>Optional; defaults to yours</td></tr></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Input</th><th>Meaning</th></tr></thead><tbody><tr><td><code>items</code></td><td>Up to 10 ad options per call</td></tr><tr><td><code>budget</code></td><td>Total budget in INR</td></tr><tr><td><code>locations</code></td><td>1–5 places</td></tr><tr><td><code>requirement</code></td><td>What the campaign is for</td></tr><tr><td><code>associated_email</code></td><td>Optional; defaults to yours</td></tr></tbody></table></div>
     <p><strong>Returns:</strong> Dashboard and plan links; says clearly if The Media Ant added the items to an existing campaign instead.</p>
   </div>
 </div></section>
@@ -155,7 +155,7 @@
     <div><h4>Resources</h4>
       <a href="https://www.themediaant.com" target="_blank" rel="noopener">themediaant.com</a><a href="../../docs/operate/support.html">Support</a><a href="../../docs/operate/changelog.html">Changelog</a><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a></div>
   </div>
-  <div class="foot-bottom"><span>© 2026 The Media Ant</span><span>TMA Marketplace MCP v0.7.0 · Updated 1 Dec 2026</span></div>
+  <div class="foot-bottom"><span>© 2026 The Media Ant</span><span>TMA Marketplace MCP v0.7.1 · Updated 1 Dec 2026</span></div>
 </footer>
 <script src="../../assets/search-index.js"></script><script src="../../assets/site.js"></script>
 </body></html>

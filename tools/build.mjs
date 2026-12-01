@@ -21,7 +21,7 @@ const ICON_PNG = "https://tma-live.s3.ap-south-1.amazonaws.com/uploads/179568897
 const NAME = "The Media Ant";
 const DESCRIPTION =
   "Search The Media Ant's ad marketplace, get exact ad rates and create campaigns and downloadable media plans with your TMA account.";
-const VERSION = "0.7.0";
+const VERSION = "0.7.1";
 const UPDATED = "1 Dec 2026";
 const SITE = "https://www.themediaant.com";
 const SUPPORT_EMAIL = "prathamesh.p@themediaant.com";
@@ -96,7 +96,7 @@ ${cards([
 <h2>What you can do</h2>
 ${cards([
   { icon: I.search2, title: "Discover", text: "Search the marketplace and open any media or ad option: audience, reach, rates, specs, SOPs and attachment links.", href: "reference/tools.html#discover", go: "3 tools" },
-  { icon: I.chart, title: "Price", text: "Exact rates for a specific combination of choices, with minimum quantity, GST and final billing.", href: "guides/rates.html", go: "1 tool" },
+  { icon: I.chart, title: "Price", text: "Exact rates for a specific combination of choices, or several customizations side by side, with minimum quantity, GST and final billing.", href: "guides/rates.html", go: "1 tool" },
   { icon: I.doc, title: "Plan & campaign", text: "Downloadable media plans, adding to campaigns and creating campaigns, following your account type's flow.", href: "guides/plans.html", go: "5 tools" },
   { icon: I.edit, title: "Edit", text: "Rename a campaign, or remove ad options after you approve an exact preview.", href: "guides/edit.html", go: "2 tools" },
 ])}
@@ -289,7 +289,7 @@ page({
 <p>Short, practical guides. Each shows what to ask, what happens behind the scenes, and what changes in your account.</p>
 ${cards([
   { title: "Example prompts", text: "Copy-paste prompts to try for each account type.", href: "prompts.html", go: "Open" },
-  { title: "Exact rates", text: "How quotes work, and why your bag is briefly used.", href: "rates.html", go: "Open" },
+  { title: "Exact rates", text: "How quotes work, comparing customizations, and why your bag is briefly used.", href: "rates.html", go: "Open" },
   { title: "Media plans", text: "The Brand/Direct plan flow: reuse or create, and what happens to your bag.", href: "plans.html", go: "Open" },
   { title: "Campaigns for agencies & team", text: "Pick, add, create, and the hand-off to admin-react.", href: "campaigns.html", go: "Open" },
   { title: "Rename & remove", text: "Editing a campaign, with approval for removals.", href: "edit.html", go: "Open" },
@@ -316,6 +316,12 @@ ${prompts([
 ${prompts([
   "Exact price for Zepto India pamphlets: A3, printing and distribution, 90 gsm, single side. What's the minimum quantity and final billing?",
   "Quote 3 months of Electricity Bill branding at the minimum quantity.",
+])}
+<h3>Compare customizations</h3>
+${prompts([
+  "Compare Zepto India pamphlet rates for A5, A4 and A3, distribution only, at the minimum quantity.",
+  "Show the rates for every size of Zepto pamphlets with printing and distribution.",
+  "Compare 1,00,000 A5 pamphlets with 75,000 A4 pamphlets on Zepto India.",
 ])}
 <h2 id="brand">Brand, Direct and Student</h2>
 ${prompts([
@@ -369,8 +375,19 @@ ${table(["Field", "Meaning"], [
 <ul>
   <li><strong>Combinations that don't exist</strong> aren't guessed: the answer lists the values that are offered for each choice.</li>
   <li>Prices are <strong>remembered for 30 minutes</strong> for you, so repeat questions don't touch your bag.</li>
-  <li><strong>"On Request" / "Unavailable"</strong> options keep that label; no price is shown.</li>
-</ul>`,
+  <li><strong>"On Request"</strong> options keep that label; no price is shown.</li>
+  <li><strong>"Unavailable"</strong> options (also Sold out, Coming soon and similar) can't be priced or added, just as the website disables them. The answer lists the media's options you <em>can</em> book.</li>
+</ul>
+<h2 id="compare">Compare several customizations</h2>
+<p>Ask for several sizes, durations or targeting levels of the same ad option and you get <strong>one comparison table</strong>, for example Zepto pamphlets in A5, A4 and A3.</p>
+${prompts(["Compare Zepto India pamphlet rates for A5, A4 and A3, distribution only."])}
+<ul>
+  <li>All customizations come from the <strong>same single price lookup</strong>: your bag is touched at most once, however many you compare.</li>
+  <li>Name the customizations you want, or ask for <em>every</em> value of one choice (“all sizes”). Up to 12 at a time.</li>
+  <li>Each row shows the TMA offer rate, minimum quantity, quantity priced, subtotal, GST and final billing. Each customization can have its own quantity.</li>
+  <li>A combination that doesn't exist shows as <strong>Not offered</strong>, with the values that are.</li>
+</ul>
+${callout("info", "For now, a plan or campaign holds <strong>one customization per ad option</strong>. If you want, say, both A5 and A4 in a campaign, the assistant asks which one to add. Adding several customizations as separate line items is planned.")}`,
 });
 
 page({
@@ -390,7 +407,13 @@ ${table(["Your latest campaign is…", "Then…", "Enquiry & email?"], [
   ["New or Planning", "It's reused: its earlier items are recorded, replaced with the new ones, and it's renamed after the plan.", "No"],
   ["Anything else", "A new campaign is created.", "Yes: The Media Ant's team gets an enquiry, and you get the plan email."],
 ])}
-${callout("info", "Plan links are temporary. Ask for a <em>fresh plan link</em> any time (<code>tma_get_campaign_plan</code>). The file is a PDF or PowerPoint: The Media Ant decides per campaign. Getting a plan link marks the plan as viewed on that campaign.")}`,
+${callout("info", "Plan links are temporary. Ask for a <em>fresh plan link</em> any time (<code>tma_get_campaign_plan</code>). The file is a PDF or PowerPoint: The Media Ant decides per campaign. Getting a plan link marks the plan as viewed on that campaign.")}
+<h2 id="size">How many items per plan</h2>
+<ul>
+  <li><strong>Up to 10 ad options per request.</strong> For more, the assistant makes the plan in batches. If a request is too big, it's refused <strong>before anything changes</strong>, with the batch size to use.</li>
+  <li>Each ad option appears once per plan, with one customization. To compare customizations first, see <a href="rates.html#compare">Exact rates</a>.</li>
+  <li>Options marked “Unavailable” on the website can't be added.</li>
+</ul>`,
 });
 
 page({
@@ -406,10 +429,11 @@ ${steps([
   "You get the dashboard link and a fresh plan link (usually PowerPoint).",
 ])}
 ${callout("warn", "Campaigns that are Ended, Completed, Expired, Cancelled or already paid for a plan can't take new items, as on the website. Ambiguous locations (e.g. “Springfield”) are listed so you can pick the right one.")}
+<p>Adds and new campaigns take <strong>up to 10 ad options per request</strong> (bigger requests are refused before anything changes, with the batch size to use). Options marked “Unavailable” on the website can't be added.</p>
 <h2 id="team">The Media Ant team</h2>
 ${steps([
   "<strong>Search:</strong> by name, status, brand or AM email. Default is your own campaigns; ask for all AMs to widen it.",
-  "<strong>Add:</strong> media options are staged in the campaign's <strong>media space</strong>, for review in admin-react.",
+  "<strong>Add:</strong> media options are staged in the campaign's <strong>media space</strong>, for review in admin-react. Options marked “Unavailable” are refused before anything changes.",
   "<strong>Hand-off:</strong> the answer includes the admin-react link and a structured summary (campaign, customer, AM, items, totals) that another tool or a colleague can act on.",
 ])}
 ${table(["If the campaign is…", "The answer says"], [
@@ -458,12 +482,12 @@ const TOOLS = [
     inputs: [["url", "Media or ad option page"], ["option", "Option slug, name or id"]],
     returns: "Description, rates, choices that affect price, specs, SOP, execution details, reference artworks, attachment links (marked as third-party data)." },
   { stage: "price", name: "tma_get_rate_quote", who: "Everyone", write: true, title: "Exact rate quote",
-    what: "The exact price for a specific combination. May briefly add and remove one item in your bag.",
-    inputs: [["url / vertical + url_slug", "The media"], ["option", "The ad option"], ["selections", "Choice → value, e.g. {Size: A3}"], ["quantity / quantities", "Optional; defaults to the minimum"]],
-    returns: "Choices used, rack and offer rate, minimum quantity, subtotal, GST, final billing; or the valid choices if a combination isn't offered." },
+    what: "The exact price for a specific combination, or a comparison of several customizations. May briefly add and remove one item in your bag.",
+    inputs: [["url / vertical + url_slug", "The media"], ["option", "The ad option"], ["selections", "Choice → value, e.g. {Size: A3}; shared by all variants"], ["quantity / quantities", "Optional; defaults to the minimum"], ["variants", "Optional: up to 12 customizations to compare, e.g. [{selections: {Size: A5}}, {selections: {Size: A4}}], each with its own quantity if needed"], ["compare_choice", "Optional: price every value of one choice, e.g. Size"]],
+    returns: "Choices used, rack and offer rate, minimum quantity, subtotal, GST, final billing; or the valid choices if a combination isn't offered. With variants / compare_choice: one comparison table from a single price lookup. Options marked Unavailable are refused." },
   { stage: "plan", name: "tma_download_plan", who: "Brand · Direct · Student", write: true, title: "Download a media plan",
     what: "The website's Download Plan flow: reuses your latest New/Planning campaign or creates one.",
-    inputs: [["items", "Up to 20 ad options with choices and quantities"], ["plan_name", "Optional name for a reused campaign"]],
+    inputs: [["items", "Up to 10 ad options per call, with choices and quantities (one customization each)"], ["plan_name", "Optional name for a reused campaign"]],
     returns: "Plan link, dashboard link, line items, totals, and notes on what changed." },
   { stage: "plan", name: "tma_get_campaign_plan", who: "Everyone", write: true, title: "Fresh plan link",
     what: "A new plan link and totals for an existing campaign. Marks the plan as viewed.",
@@ -475,11 +499,11 @@ const TOOLS = [
     returns: "Name, status, brand, id; plus “can add” (Agency), “can remove” (Brand) or AM agent (team)." },
   { stage: "campaigns", name: "tma_add_to_campaign", who: "Agency · Team", write: true, title: "Add to a campaign",
     what: "Adds ad options to an existing campaign. Team adds are staged in the media space.",
-    inputs: [["campaign_id", "From tma_list_campaigns"], ["items", "Ad options with choices and quantities"], ["include_plan_link", "Team only: also generate a plan link"]],
+    inputs: [["campaign_id", "From tma_list_campaigns"], ["items", "Up to 10 ad options per call, with choices and quantities"], ["include_plan_link", "Team only: also generate a plan link"]],
     returns: "Agency: dashboard and plan links. Team: admin-react link, hand-off summary, “assigned to” line." },
   { stage: "campaigns", name: "tma_create_campaign", who: "Agency", write: true, title: "Create a campaign",
     what: "Creates a new campaign with ad options and a brief.",
-    inputs: [["items", "Ad options"], ["budget", "Total budget in INR"], ["locations", "1–5 places"], ["requirement", "What the campaign is for"], ["associated_email", "Optional; defaults to yours"]],
+    inputs: [["items", "Up to 10 ad options per call"], ["budget", "Total budget in INR"], ["locations", "1–5 places"], ["requirement", "What the campaign is for"], ["associated_email", "Optional; defaults to yours"]],
     returns: "Dashboard and plan links; says clearly if The Media Ant added the items to an existing campaign instead." },
   { stage: "edit", name: "tma_rename_campaign", who: "Everyone", write: true, title: "Rename a campaign",
     what: "Renames your campaign (team: any campaign).",
@@ -530,6 +554,10 @@ ${table(["You see", "What it means", "What to do"], [
   ["Your TMA session expired. Disconnect and reconnect…", "The Media Ant ended your session.", "Disconnect and reconnect the connector."],
   ["Your account type has changed…", "Your account type differs from when you connected.", "Disconnect and reconnect to get the right tools. Nothing was changed."],
   ["This combination of choices isn't offered", "That mix of choices has no rate.", "Pick one of the listed values."],
+  ["… is marked “Unavailable” on The Media Ant, so it can't be priced or added", "The website disables this ad option (also Sold out, Coming soon and similar).", "Choose one of the options the answer lists as bookable."],
+  ["… items is more than one request can handle. Nothing was changed.", "The request needs more steps than one connector request allows.", "Send the items in batches of the size given (usually up to 10). Nothing needs undoing."],
+  ["Could not reach The Media Ant API (timed out …)", "The Media Ant was slow to answer.", "Try again in a minute."],
+  ["For now a plan or campaign holds one customization of each ad option", "Several customizations of one option (e.g. A5 and A4) can be compared, but not yet added as separate line items.", "Choose one customization to add."],
   ["This campaign isn't one of yours", "Customers can only change their own campaigns.", "Use tma_list_campaigns to find the right id."],
   ["Items can't be added to … (status is Ended)", "The campaign is closed for new items.", "Pick another campaign or create a new one."],
   ["Items can only be removed while a campaign is New or Planning", "The campaign has moved on.", "Contact The Media Ant team."],
@@ -572,7 +600,9 @@ ${table(["Data", "Where", "How long"], [
   ["Plan log (items replaced in a reused campaign)", "The connector's storage, per user", "180 days"],
   ["Activity log (team adds, renames, removals)", "The connector's storage", "180 days"],
   ["Sign-in page state", "The connector's storage", "10 minutes"],
+  ["Operational logs (which tool ran, success or failure, error type, duration, public media page names)", "Cloudflare's logs", "A few days (Cloudflare's log retention)"],
 ])}
+<p>Operational logs help find and fix problems. They <strong>never</strong> contain your session token, sign-in code, email, name, campaign names or what you typed.</p>
 <h2>Who sees what</h2>
 <ul>
   <li><strong>Your AI app</strong> sees your messages and tool results, under its own privacy policy.</li>
@@ -591,11 +621,13 @@ page({
 <h2>Never shown</h2>
 <ul>
   <li>Prices for “On Request” or “Unavailable” options (the label is kept).</li>
-  <li>Your session token or sign-in code.</li>
+  <li>Your session token or sign-in code, in answers or in logs.</li>
 </ul>
 <h2>Never done</h2>
 <ul>
-  <li>Touching other items in your bag. A quote adds and removes only the one item it checks.</li>
+  <li>Touching other items in your bag. A quote adds and removes only the one item it checks, even when comparing several customizations.</li>
+  <li>Adding options the website marks “Unavailable”.</li>
+  <li>Starting a plan or add that's too big to finish: it's refused before anything changes, with the batch size to use.</li>
   <li>Guessing a price for a combination that doesn't exist.</li>
   <li>Removing items without your approval of an exact preview, or removing a campaign's last item.</li>
 </ul>
@@ -603,7 +635,9 @@ page({
 <ul>
   <li><strong>Attachments</strong> (spec sheets, area lists, SOPs) are shared as links; their contents aren't read.</li>
   <li><strong>Plan links</strong> expire in about a day; ask for a fresh one any time.</li>
-  <li>Very large media pages or large plans can occasionally hit a computing limit (Error 1102); retry once.</li>
+  <li><strong>Up to 10 ad options</strong> per plan, add or new campaign request; bigger requests are made in batches.</li>
+  <li><strong>One customization per ad option</strong> in a plan or campaign for now. Compare as many as 12 in a quote.</li>
+  <li>Very large media pages can occasionally hit a computing limit (Error 1102); retry once.</li>
   <li>During the pilot, sign-in may be limited to certain email domains.</li>
 </ul>`,
 });
@@ -614,6 +648,7 @@ page({
   keywords: "changelog versions release notes",
   body: () => `
 ${table(["Version", "Date", "What changed"], [
+  ["0.7.1", "1 Dec 2026", "Compare several customizations of an ad option (e.g. A5, A4 and A3) in one table. Options marked Unavailable are refused. Plans and adds use fewer steps and say up front when to split a big request (up to 10 items), so they no longer fail half-way. Operational logs for troubleshooting (no personal data)."],
   ["0.7.0", "1 Dec 2026", "Rename campaigns and remove items with approval, for everyone. Brand/Direct/Student can list their campaigns."],
   ["0.6.0", "1 Dec 2026", "Account types: Brand/Direct/Student, Agency and The Media Ant team, each with its own tools. Campaign list, add and create. Account type checks with reconnect warnings."],
   ["0.5.0", "25 Nov 2026", "Hosted connector for Claude, ChatGPT and other MCP apps, with OAuth sign-in. Attachments shared as links."],

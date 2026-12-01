@@ -36,12 +36,14 @@
     <section class="doc-sec"><h2 id="never-shown">Never shown</h2>
 <ul>
   <li>Prices for “On Request” or “Unavailable” options (the label is kept).</li>
-  <li>Your session token or sign-in code.</li>
+  <li>Your session token or sign-in code, in answers or in logs.</li>
 </ul>
 </section>
     <section class="doc-sec"><h2 id="never-done">Never done</h2>
 <ul>
-  <li>Touching other items in your bag. A quote adds and removes only the one item it checks.</li>
+  <li>Touching other items in your bag. A quote adds and removes only the one item it checks, even when comparing several customizations.</li>
+  <li>Adding options the website marks “Unavailable”.</li>
+  <li>Starting a plan or add that's too big to finish: it's refused before anything changes, with the batch size to use.</li>
   <li>Guessing a price for a combination that doesn't exist.</li>
   <li>Removing items without your approval of an exact preview, or removing a campaign's last item.</li>
 </ul>
@@ -50,7 +52,9 @@
 <ul>
   <li><strong>Attachments</strong> (spec sheets, area lists, SOPs) are shared as links; their contents aren't read.</li>
   <li><strong>Plan links</strong> expire in about a day; ask for a fresh one any time.</li>
-  <li>Very large media pages or large plans can occasionally hit a computing limit (Error 1102); retry once.</li>
+  <li><strong>Up to 10 ad options</strong> per plan, add or new campaign request; bigger requests are made in batches.</li>
+  <li><strong>One customization per ad option</strong> in a plan or campaign for now. Compare as many as 12 in a quote.</li>
+  <li>Very large media pages can occasionally hit a computing limit (Error 1102); retry once.</li>
   <li>During the pilot, sign-in may be limited to certain email domains.</li>
 </ul></section>
     <section class="doc-sec pager-sec">
@@ -74,7 +78,7 @@
     <div><h4>Resources</h4>
       <a href="https://www.themediaant.com" target="_blank" rel="noopener">themediaant.com</a><a href="../../docs/operate/support.html">Support</a><a href="../../docs/operate/changelog.html">Changelog</a><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a></div>
   </div>
-  <div class="foot-bottom"><span>© 2026 The Media Ant</span><span>TMA Marketplace MCP v0.7.0 · Updated 1 Dec 2026</span></div>
+  <div class="foot-bottom"><span>© 2026 The Media Ant</span><span>TMA Marketplace MCP v0.7.1 · Updated 1 Dec 2026</span></div>
 </footer>
 <script src="../../assets/search-index.js"></script><script src="../../assets/site.js"></script>
 </body></html>
